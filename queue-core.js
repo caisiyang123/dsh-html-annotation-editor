@@ -25,6 +25,7 @@ export class AnnotationQueue {
         job.status = 'uncertain';
         job.error = 'Admission was interrupted; inspect history or explicitly retry.';
         this._session(job.sessionId).paused = true;
+        this._session(job.sessionId).pauseJobId = job.id;
         this._session(job.sessionId).reason = job.error;
         restored = true;
       }
@@ -118,6 +119,11 @@ export class AnnotationQueue {
       job.admitted = true;
       if (evidence.turn !== undefined) job.turn = evidence.turn;
       if (evidence.status === 'done') {
+        if (session.paused && (session.pauseJobId === job.id || (!session.pauseJobId && job.error && session.reason === job.error))) {
+          session.paused = false;
+          session.reason = null;
+          delete session.pauseJobId;
+        }
         job.status = 'done';
         job.finishedAt = this.now();
         delete job.error;
@@ -125,6 +131,7 @@ export class AnnotationQueue {
         job.status = evidence.status;
         job.error = evidence.reason;
         session.paused = true;
+        session.pauseJobId = job.id;
         session.reason = evidence.reason;
       } else {
         job.status = evidence.status;
@@ -156,6 +163,7 @@ export class AnnotationQueue {
       head.status = 'uncertain';
       head.error = error instanceof Error ? error.message : String(error);
       session.paused = true;
+      session.pauseJobId = head.id;
       session.reason = head.error;
     }
     this._commit();

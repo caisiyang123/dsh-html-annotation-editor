@@ -4,7 +4,7 @@
 
 Preview local HTML in the right sidebar, annotate page elements, and send editing requests to the current Agent session with a persistent serial queue.
 
-**当前版本：0.2.1 · MIT License。**
+**当前版本：0.2.2 · MIT License。**
 
 [完整中文使用说明书](USER_GUIDE.md) · [版本记录](CHANGELOG.md) · [反馈问题](https://github.com/caisiyang123/dsh-html-annotation-editor/issues)
 
@@ -28,7 +28,7 @@ Preview local HTML in the right sidebar, annotate page elements, and send editin
 普通 dsh web：
 
 ```sh
-dsh plugin --profile web add https://github.com/caisiyang123/dsh-html-annotation-editor/releases/download/v0.2.1/dsh-html-annotation-editor-0.2.1.tgz
+dsh plugin --profile web add https://github.com/caisiyang123/dsh-html-annotation-editor/releases/download/v0.2.2/dsh-html-annotation-editor-0.2.2.tgz
 ```
 
 桌面端请从应用自己的插件管理入口安装。部分官方桌面版本仅接受 npm 来源，可能不支持 GitHub tarball；请不要为安装而修改应用安装包。当前发布只提供 GitHub 源码与 Release 包，尚未发布 npm。
@@ -51,7 +51,7 @@ dsh plugin --profile web add https://github.com/caisiyang123/dsh-html-annotation
 - 点发送后，意见、文件路径、元素摘录与有限 HTML 片段进入当前 Agent 对话；模型费用和数据处理规则沿用宿主。插件没有自建云端接口，文档外部资源可能请求其自身来源。
 - 草稿和完整任务提示词以明文保存在本机 localStorage，不跨设备同步、不加密、暂不自动清理。历史配额耗尽时写入失败会阻止发送。不要在批注中填写密码或密钥。
 - 未提交任务需要 GUI 页面打开才能推进。刷新后如宿主事件历史不完整，任务可能安全地等待而不是自动恢复；先核对原生对话，不要重复发送。
-- 全部未完成/失败条目与最近 10 项完成/取消条目可见。已被宿主接纳的任务请用原生对话停止功能处理。
+- 仅显示待处理、执行中、失败和待核对任务；已完成和已取消任务隐藏。展开意见时自动恢复待处理列表。已被宿主接纳的任务请用原生对话停止功能处理。
 - iframe 仅支持区域级定位。此插件与其他 HTML 渲染器替换插件可能冲突。
 
 ## 开发
@@ -60,7 +60,7 @@ dsh plugin --profile web add https://github.com/caisiyang123/dsh-html-annotation
 
 ```sh
 node build.mjs
-node --test queue-core.test.mjs preview-core.test.mjs
+node --test queue-core.test.mjs preview-core.test.mjs client-source.test.mjs
 ```
 
 当前自动化测试覆盖队列与桥接行为。实际 GUI 已验证拖动、折叠、草稿保留、串行模拟任务、本地密码表单与嵌套区域高亮；未把小样本模拟验收等同于所有宿主/文件兼容保证。

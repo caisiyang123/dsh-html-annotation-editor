@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.2 · 2026-12-03
+
+- Load older host event pages when a restored task lacks its admission/start evidence.
+- Clear an automatic pause after the exact paused job is proven completed, allowing the next FIFO task to run.
+- Retry bindings on session catalog updates and isolate per-session reconciliation failures.
+- Stop queued scheduling callbacks after disposal; add adapter-level serial and recovery regressions.
+- Guard against recursive retain calls from synchronous session catalog notifications.
+- Restore pending tasks when reopening the bottom panel; keep completed/cancelled tasks hidden.
+
 ## 0.2.1 · 2026-11-28
 
 - Fix plugin load failure: a queue entry for a deleted session no longer aborts activation. Retain errors are contained per session, retried while the session catalog is still loading, and stale entries are marked failed once the catalog is ready.
